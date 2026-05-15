@@ -3,7 +3,7 @@ name: Deploy Website to EC2
 on:
   push:
     branches:
-      - main
+      - master
 
 jobs:
   deploy:
@@ -22,7 +22,6 @@ jobs:
 
         script: |
           cd /var/www/html/temp
-          sudo git pull origin main
+          sudo git pull origin master
           sudo cp -r * /var/www/html/
           sudo systemctl restart nginx
-          
